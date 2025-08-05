@@ -1,0 +1,496 @@
+db["inventory"].find()
+use shoecolate
+switched to db shoecolate
+db.createCollection("users")
+db.createCollection("category")
+db.createCollection("paymentMethods")
+db.createCollection("facture")
+db.createCollection("order")
+{ ok: 1 }
+show databases
+admin        40.00 KiB
+config      108.00 KiB
+local        72.00 KiB
+shoecolate  136.00 KiB
+show collections
+category
+facture
+inventory
+order
+paymentMethods
+purchase
+users
+
+db.users.insertOne({
+  idUser: 1,
+  name: "Juan Perez",
+  email: "juan.perez@example.com",
+  phone: "555-1234",
+  password: "123456", 
+  mailingAddress: "Calle Falsa 123",
+  role: "customer"
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6891ff30703dbff5a91bb128')
+}
+db.category.insertOne({
+  id_Category: 1,
+  categoryName: "Zapatos deportivo"
+})
+
+db.users.updateMany(
+  {},
+  { $rename : { "idUser": "id_User"} }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.paymentMethods.insertOne({
+  id_Payment: 1,
+  methodName: "Credit card"
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('68920930703dbff5a91bb12a')
+}
+db.facture.insertOne({
+  id_Facture: 1,
+  id_Purchase: 1,
+  dateFacture: new Date("2025-08-05")
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6892112e703dbff5a91bb12b')
+}
+db.order.insertOne({
+  id_Order: 1,
+  idPurchase: 1,
+  state: "Procesing"
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('689211bb703dbff5a91bb12c')
+}
+db.users.insertMany([
+ {
+    id_User: 2,
+    name: "Ana Gómez",
+    email: "ana.gomez@example.com",
+    phone: "555-5678",
+    password: "abc123",
+    mailingAddress: "Av. Central 456",
+    role: "admin"
+  },
+  {
+    id_User: 3,
+    name: "Carlos Méndez",
+    email: "carlos.m@example.com",
+    phone: "555-7890",
+    password: "pass789",
+    mailingAddress: "Calle Luna 89",
+    role: "customer"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('689212a8703dbff5a91bb12d'),
+    '1': ObjectId('689212a8703dbff5a91bb12e')
+  }
+}
+db.inventory.insertMany([
+  {
+    idInventory: 102,
+    productName: "Botas de cuero",
+    productQuantity: 20,
+    productSize: 40,
+    brand: "Shoecolate",
+    price: 95.00,
+    idCategory: 1
+  },
+  {
+    idInventory: 103,
+    productName: "Sandalias verano",
+    productQuantity: 50,
+    productSize: 38,
+    brand: "Shoecolate",
+    price: 45.99,
+    idCategory: 2
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('689212cb703dbff5a91bb12f'),
+    '1': ObjectId('689212cb703dbff5a91bb130')
+  }
+}
+db.category.insertMany([
+  { idCategory: 2, categoryName: "Sandalias" },
+  { idCategory: 3, categoryName: "Botines" }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('689212d1703dbff5a91bb131'),
+    '1': ObjectId('689212d1703dbff5a91bb132')
+  }
+}
+db.paymentMethods.insertMany([
+  { idPayment: 2, methodName: "PayPal" },
+  { idPayment: 3, methodName: "Transferencia bancaria" }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('689212d5703dbff5a91bb133'),
+    '1': ObjectId('689212d5703dbff5a91bb134')
+  }
+}
+db.purchase.insertMany([
+  {
+    id_Purchase: 2,
+    purchaseQuantity: 2,
+    purchaseAmount: 190.00,
+    id_Inventory: 102,
+    id_User: 2,
+    id_Payment: 2
+  },
+  {
+    id_Purchase: 3,
+    purchaseQuantity: 1,
+    purchaseAmount: 45.99,
+    id_Inventory: 103,
+    id_User: 3,
+    id_Payment: 3
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('689212dd703dbff5a91bb135'),
+    '1': ObjectId('689212dd703dbff5a91bb136')
+  }
+}
+db.facture.insertMany([
+  { idFacture: 2, idPurchase: 2, dateFacture: new Date("2025-08-06") },
+  { idFacture: 3, idPurchase: 3, dateFacture: new Date("2025-08-07") }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('689212e2703dbff5a91bb137'),
+    '1': ObjectId('689212e2703dbff5a91bb138')
+  }
+}
+db.order.insertMany([
+  { idOrder: 2, idPurchase: 2, state: "enviado" },
+  { idOrder: 3, idPurchase: 3, state: "entregado" }
+])
+
+db.purchase.find({ id_User: 2 })
+
+{ id_Caregory: 1, categoryName: "Calzado deportivo" },
+  { id_Category: 2, categoryName: "Sandalias" },
+  { id_Category: 3, categoryName: "Botines" }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('689214c6703dbff5a91bb13b'),
+    '1': ObjectId('689214c6703dbff5a91bb13c'),
+    '2': ObjectId('689214c6703dbff5a91bb13d')
+  }
+}
+db.category.find({ id_Category: 2})
+{
+  _id: ObjectId('689214c6703dbff5a91bb13c'),
+  id_Category: 2,
+  categoryName: 'Sandalias'
+}
+db.order.find({ idPurchase: 2})
+
+db.category.updateOne(
+  {_id: ObjectId("689214c6703dbff5a91bb13b") },
+  { $rename: { "id_Caregory": "id_Category"} }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.category.find({ _id: ObjectId("689214c6703dbff5a91bb13b") })
+{
+  _id: ObjectId('689214c6703dbff5a91bb13b'),
+  categoryName: 'Calzado deportivo',
+  id_Category: 1
+}
+db.users.updateMany(
+  { idUser: { $exists: true } },
+  { $rename: { "idUser": "id_User" } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.inventory.updateMany(
+  { idInventory: { $exists: true } },
+  { $rename: { "idInventory": "id_Inventory" } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.category.updateMany(
+  { idCategory: { $exists: true } },
+  { $rename: { "idCategory": "id_Category" } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.paymentMethods.updateMany(
+  { idPayment: { $exists: true } },
+  { $rename: { "idPayment": "id_Payment" } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.purchase.updateMany(
+  { idPurchase: { $exists: true } },
+  { $rename: { "idPurchase": "id_Purchase" } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.facture.updateMany(
+  { idFacture: { $exists: true } },
+  { $rename: { "idFacture": "id_Facture" } }
+)
+
+db.facture.updateMany(
+  { idPurchase: { $exists: true } },
+  { $rename: { "idPurchase": "id_Purchase" } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.order.updateMany(
+  { idOrder: { $exists: true } },
+  { $rename: { "idOrder": "id_Order" } }
+)
+
+db.order.updateMany(
+  { idPurchase: { $exists: true } },
+  { $rename: { "idPurchase": "id_Purchase" } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+db.inventory.updateMany(
+  { idCategory: { $exists: true } },
+  { $rename: { "idCategory": "id_Category" } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.purchase.updateOne(
+  { id_Purchase: 1 },
+  { $set: { id_User: 2 } }
+)
+
+db.purchase.find({ id_User: 2 }).pretty()
+{
+  _id: ObjectId('6891f518e1f572608fbacdbb'),
+  id_Purchase: 1,
+  purchaseQuantity: 5,
+  purchaseAmount: 150,
+  id_Inventory: 101,
+  id_User: 2,
+  id_Payment: 303
+}
+
+db.purchase.find({ id_User: 2 }).pretty();
+
+printjson(productsBought);
+[ { id_Inventory: 101 }, { id_Inventory: 102 } ]
+const productIds = productsBought.map(p => p.id_Inventory);
+
+const productsDetails = db.inventory.find(
+  {id_Inventory: { $in: productIds } }
+).toArray();
+
+printjson(productsDetails);
+[
+  {
+    _id: ObjectId('6891f766e1f572608fbacdc2'),
+    id_Inventory: 101,
+    productName: 'Zapatos deportivos',
+    productQuantity: 30,
+    productSize: 43,
+    brand: 'Shoecolate',
+    Price: 75.5,
+    id_Category: 5
+  },
+  {
+    _id: ObjectId('689212cb703dbff5a91bb12f'),
+    productName: 'Botas de cuero',
+    productQuantity: 20,
+    productSize: 40,
+    brand: 'Shoecolate',
+    price: 95,
+    id_Inventory: 102,
+    id_Category: 1
+  }
+]
+db.order.find({ state: "procesing"}).pretty()
+db.order.find({ state: "Procesing"}).pretty()
+{
+  _id: ObjectId('689211bb703dbff5a91bb12c'),
+  id_Order: 1,
+  state: 'Procesing',
+  id_Purchase: 1
+}
+const newPurchase = {
+  id_Purchase: 4,
+  purchaseQuantity: 3,
+  purchaseAmount: 120,
+  id_Inventory: 101,
+  id_User: 1,
+  id_Payment: 1
+};
+
+db.purchase.insertOne(newPurchase);
+
+db.inventory.updateOne(
+  { id_Inventory: newPurchase.id_Inventory },
+  { $inc: { productQuantity: -newPurchase.purchaseQuantity } }
+);
+
+db.facture.insertOne({
+  id_Facture: 4,
+  id_Purchase: newPurchase.id_Purchase,
+  date_Facture: new Date()
+});
+
+db.order.insertOne({
+  id_Order: 4,
+  id_Purchase: newPurchase.id_Purchase,
+  state: "procesing"
+});
+
+db.purchase.aggregate([
+  {
+    $group: {
+      _id: "$id_User",
+      totalAmount: { $sum: "$purchaseAmount"},
+      totalQuantity: { $sum: "$purchaseQuantity"}
+    }
+  }
+]);
+{
+  _id: 1,
+  totalAmount: 120,
+  totalQuantity: 3
+}
+{
+  _id: 2,
+  totalAmount: 340,
+  totalQuantity: 7
+}
+{
+  _id: 3,
+  totalAmount: 45.99,
+  totalQuantity: 1
+}
+db.inventory.find({ productQuantity: { $lt: 25 } })
+
+db.inventory.aggregate([
+  { $match: { productQuantity: { $lt: 25 } } },
+  { $count: "lowStockCount"}
+])
+
+db.purchase.aggregate([
+
+  {
+    $lookup: {
+      from: "inventory",
+      localField: "id_Inventory",
+      foreignField: "id_Inventory",
+      as: "inventory_info"
+    }
+  },
+  { $unwind: "$inventory_info" },
+
+  {
+    $group: {
+      _id: "$inventory_info.id_Category",
+      totalQuantitySold: { $sum: "$purchaseQuantity" }
+    }
+  },
+
+  {
+    $lookup: {
+      from: "category",
+      localField: "_id",
+      foreignField: "id_Category",
+      as: "category_info"
+    }
+  },
+  { $unwind: "$category_info" },
+
+  {
+    $project: {
+      _id: 0,
+      categoryId: "$_id",
+      categoryName: "$category_info.categoryName",
+      totalQuantitySold: 1
+    }
+  },
+
+  { $sort: { totalQuantitySold: -1 } },
+
+  { $limit: 1 }
+])
+{
+  totalQuantitySold: 2,
+  categoryId: 1,
+  categoryName: 'Calzado deportivo'
+}
+
